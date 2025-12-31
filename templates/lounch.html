@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Mentor Hub | Launching Soon</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, rgba(255,128,0,0.12), transparent 55%),
+                        linear-gradient(180deg, #0b1220 0%, #0f172a 60%);
+            color: #e6eef8;
+            overflow-x: hidden;
+        }
+        .bg-float {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-float span {
+            position: absolute;
+            bottom: -120px;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.25), rgba(255,128,0,0.08));
+            box-shadow: inset 0 0 12px rgba(255,255,255,0.08);
+            animation: floatUp 18s linear infinite;
+            opacity: 0.35;
+        }
+        .bg-float span:nth-child(1) { left: 6%; width: 60px; height: 60px; animation-duration: 20s; }
+        .bg-float span:nth-child(2) { left: 18%; width: 110px; height: 110px; animation-duration: 26s; animation-delay: 2s; }
+        .bg-float span:nth-child(3) { left: 32%; width: 80px; height: 80px; animation-duration: 22s; animation-delay: 4s; }
+        .bg-float span:nth-child(4) { left: 48%; width: 140px; height: 140px; animation-duration: 28s; animation-delay: 1s; }
+        .bg-float span:nth-child(5) { left: 62%; width: 70px; height: 70px; animation-duration: 19s; animation-delay: 3s; }
+        .bg-float span:nth-child(6) { left: 74%; width: 120px; height: 120px; animation-duration: 24s; animation-delay: 5s; }
+        .bg-float span:nth-child(7) { left: 86%; width: 90px; height: 90px; animation-duration: 21s; animation-delay: 6s; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) scale(0.95); }
+            50% { transform: translateY(-55vh) translateX(12px) scale(1); }
+            100% { transform: translateY(-115vh) translateX(-12px) scale(1.05); }
+        }
+        :root {
+            --primary: #0f172a;
+            --secondary: #ff8000;
+            --accent: #1e40af;
+            --text: #e6eef8;
+            --muted: #9aa6b2;
+            --shadow: rgba(0, 0, 0, 0.45);
+        }
+        .navbar {
+            background: rgba(15,23,42,0.85);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 6px 20px var(--shadow);
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255,128,0,0.06);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+        }
+        .logo-svg { width: 52px; height: 52px; }
+        .nav-link {
+            position: relative;
+            color: #f8fafc;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.9rem;
+            transition: color 0.22s ease, transform 0.22s ease;
+        }
+        .nav-link:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), #ff9b33);
+            transition: width 0.25s ease, left 0.25s ease;
+            border-radius: 2px;
+        }
+        .nav-link:hover::after { width: 100%; left: 0; }
+
+        .btn-custom {
+            background: linear-gradient(90deg,var(--secondary),#ff9733);
+            color: #071028;
+            border-radius: 8px;
+            padding: 0.45rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(255,128,0,0.12);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .btn-custom:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(255,128,0,0.2); }
+
+        .section-bg {
+            background: rgba(255,255,255,0.02);
+            border-radius: 14px;
+            padding: 2rem;
+            box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+            border: 1px solid rgba(255,255,255,0.03);
+        }
+        .section-title {
+            font-weight: 900;
+            color: var(--secondary);
+            letter-spacing: -0.6px;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            margin-top: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--secondary), #ff9b33);
+        }
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.36s cubic-bezier(.2,.9,.2,1), box-shadow 0.36s ease;
+            box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+            color: var(--text);
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 18px 48px rgba(15,23,42,0.7); }
+        .card-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #ffcc9a;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+        .hero {
+            margin-top: 5.5rem;
+            padding: 2.5rem 1.5rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+            box-shadow: 0 10px 40px rgba(2,6,23,0.7);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: -25%;
+            width: 160%;
+            height: 160%;
+            background: radial-gradient(circle, rgba(255,128,0,0.12) 0%, transparent 55%);
+            animation: pulseBg 14s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .hero-title { text-shadow: 0 0 10px rgba(255,128,0,0.08); }
+        @keyframes pulseBg {
+            0%,100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.15); opacity: 0.3; }
+        }
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+        .countdown-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            text-align: center;
+        }
+        .countdown-number { font-size: 1.6rem; font-weight: 800; color: #fff; }
+        .countdown-label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: #c7d2da; }
+
+        .lead-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,128,0,0.08));
+            border: 1px solid rgba(255,255,255,0.14);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+            backdrop-filter: blur(14px);
+            overflow: hidden;
+        }
+        .lead-badge {
+            background: linear-gradient(90deg, #ffb347, #ff6b1f);
+            color: #0b1220;
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            box-shadow: 0 10px 25px rgba(255,128,0,0.35);
+            border: 1px solid rgba(255,255,255,0.28);
+        }
+        .lead-card::before, .lead-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .lead-card::before {
+            background: radial-gradient(circle at 18% 20%, rgba(255,255,255,0.14), transparent 45%),
+                        radial-gradient(circle at 82% 10%, rgba(255,128,0,0.18), transparent 50%);
+            opacity: 0.9;
+        }
+        .lead-card::after {
+            background: linear-gradient(120deg, rgba(255,255,255,0.16), transparent 45%);
+            mix-blend-mode: screen;
+        }
+        .pill {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #f8fafc;
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pill::before {
+            content: '*';
+            color: #ffb347;
+            font-size: 0.8rem;
+        }
+        .highlight-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            color: #dfe7ef;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+        }
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.85rem;
+        }
+        .stack-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 12px;
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-height: 120px;
+            box-shadow: 0 10px 26px rgba(2,6,23,0.45);
+            position: relative;
+            overflow: hidden;
+        }
+        .stack-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(15,23,42,0.25), rgba(15,23,42,0.85));
+            z-index: 0;
+        }
+        .stack-media {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            filter: saturate(0.9);
+            opacity: 0.35;
+        }
+        .stack-content {
+            position: relative;
+            z-index: 1;
+        }
+        .stack-item i {
+            color: #ffb347;
+            font-size: 1.1rem;
+        }
+        .stack-title {
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        .stack-desc {
+            font-size: 0.78rem;
+            color: #c7d2da;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.02);
+            color: #e6eef8;
+            padding: 0.6rem;
+            font-size: 0.95rem;
+        }
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 6px rgba(255,128,0,0.06);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 0.2rem;
+        }
+        .star-rating input { display: none; }
+        .star-rating label {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.25);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .star-rating input:checked ~ label,
+        .star-rating label:hover,
+        .star-rating label:hover ~ label {
+            color: #ffb347;
+        }
+
+        .feedback-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+        .feedback-list {
+            max-height: 420px;
+            overflow-y: auto;
+            padding-right: 0.35rem;
+        }
+        .feedback-item {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 1rem;
+            display: flex;
+            gap: 0.9rem;
+        }
+        .feedback-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,155,77,0.9), rgba(255,75,0,0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0b1220;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(255,128,0,0.25);
+        }
+        .rating-stars {
+            display: flex;
+            gap: 0.2rem;
+            color: #ffb347;
+            font-size: 0.85rem;
+        }
+        .feedback-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .feedback-list::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+            border-radius: 999px;
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(7,12,26,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 120;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,128,0,0.1));
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            width: min(90vw, 420px);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        .modal-card h4 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .modal-heart {
+            color: #ff4a55;
+            font-size: 2.4rem;
+            display: inline-flex;
+            margin-bottom: 0.6rem;
+        }
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 14px;
+            background: #ffb347;
+            opacity: 0.8;
+            animation: fall 2.8s linear infinite;
+        }
+        .confetti:nth-child(1) { left: 10%; animation-delay: 0s; background: #ffb347; }
+        .confetti:nth-child(2) { left: 20%; animation-delay: 0.3s; background: #ff6b1f; }
+        .confetti:nth-child(3) { left: 35%; animation-delay: 0.6s; background: #ffd28a; }
+        .confetti:nth-child(4) { left: 50%; animation-delay: 0.1s; background: #ff4a00; }
+        .confetti:nth-child(5) { left: 65%; animation-delay: 0.4s; background: #ffa657; }
+        .confetti:nth-child(6) { left: 80%; animation-delay: 0.2s; background: #ff7b2c; }
+        @keyframes fall {
+            0% { transform: translateY(-120%) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(140%) rotate(260deg); opacity: 0; }
+        }
+
+        .ribbon {
+            position: fixed;
+            right: -3.2rem;
+            bottom: 2.2rem;
+            background: linear-gradient(135deg, #ff4a00, #ff9b33);
+            color: #ffffff;
+            font-weight: 800;
+            padding: 0.6rem 3.4rem;
+            box-shadow: 0 16px 30px rgba(0,0,0,0.35);
+            z-index: 80;
+            border-radius: 0;
+            transform: rotate(-45deg);
+            transform-origin: center;
+            text-align: center;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .ribbon::before,
+        .ribbon::after {
+            content: '';
+            position: absolute;
+            border-style: solid;
+        }
+        .ribbon::before {
+            right: 0;
+            top: 100%;
+            border-width: 10px 10px 0 0;
+            border-style: solid;
+            border-color: #c83a00 transparent transparent transparent;
+        }
+        .ribbon::after {
+            left: 0;
+            top: 100%;
+            border-width: 10px 0 0 10px;
+            border-style: solid;
+            border-color: #c83a00 transparent transparent transparent;
+        }
+
+        .newyear-card {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at top, rgba(255,214,130,0.18), rgba(255,255,255,0.03));
+        }
+        .newyear-celebrate {
+            margin-top: 1.25rem;
+            padding: 0.9rem 1.1rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,128,0,0.16));
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+            display: none;
+        }
+        .newyear-celebrate.show {
+            display: block;
+        }
+        .newyear-heart {
+            color: #ff4a55;
+            font-size: 1.3rem;
+            margin-left: 0.35rem;
+        }
+        .newyear-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255,214,130,0.35) 0 2px, transparent 3px),
+                radial-gradient(circle, rgba(255,214,130,0.2) 0 1px, transparent 2px);
+            background-size: 120px 120px, 80px 80px;
+            background-position: 0 0, 40px 20px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .golden-year {
+            font-size: clamp(2.8rem, 10vw, 6.5rem);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: #ffd48a;
+            text-shadow: 0 10px 20px rgba(255,154,51,0.35);
+        }
+        .hanging-stars {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .hanging-stars span {
+            position: absolute;
+            top: -4px;
+            width: 2px;
+            height: 140px;
+            background: linear-gradient(180deg, rgba(255,214,130,0.6), transparent);
+        }
+        .hanging-stars span::after {
+            content: '★';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.6rem;
+            color: #ffd48a;
+            text-shadow: 0 8px 18px rgba(255,154,51,0.6);
+        }
+        .hanging-stars span:nth-child(1) { left: 8%; height: 150px; }
+        .hanging-stars span:nth-child(2) { left: 24%; height: 120px; }
+        .hanging-stars span:nth-child(3) { left: 50%; height: 160px; }
+        .hanging-stars span:nth-child(4) { left: 70%; height: 130px; }
+        .hanging-stars span:nth-child(5) { left: 86%; height: 145px; }
+
+        footer a { color: #dfe7ef; transition: color .18s ease, transform .18s ease; }
+        footer a:hover { color: var(--secondary); transform: translateY(-3px); }
+
+        @media (max-width: 768px) {
+            .countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .hero { margin-top: 5rem; }
+            .logo-svg { width: 44px; height: 44px; }
+            .feedback-list { max-height: none; }
+            .ribbon { right: -3.8rem; bottom: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <a class="navbar-brand flex items-center space-x-2" href="#">
+                <svg class="logo-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CMH logo">
+                    <defs>
+                        <linearGradient id="logograd" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff9b33" />
+                            <stop offset="100%" stop-color="#ff4a00" />
+                        </linearGradient>
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <circle cx="60" cy="60" r="48" stroke="url(#logograd)" stroke-width="6" fill="none" filter="url(#glow)" />
+                    <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-family="Poppins, Arial" font-weight="800" font-size="36" fill="url(#logograd)">CMH</text>
+                </svg>
+                <span class="text-xl font-bold text-white tracking-tight">Code Mentor Hub</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-4">
+                <a class="nav-link" href="#features">Features</a>
+                <a class="nav-link" href="#project">Project</a>
+                <a class="nav-link" href="#developer">Developer</a>
+                <a class="nav-link" href="#feedback">Feedback</a>
+                <a class="nav-link" href="#newyear">New Year</a>
+                <a class="btn-custom" href="#feedback">Notify Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-float" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <main class="container mx-auto px-4 relative z-10">
+        <section class="hero text-center">
+            <div class="relative z-10">
+                <h1 class="text-4xl md:text-5xl font-extrabold section-title hero-title mb-2">Code Mentor Hub</h1>
+                <div class="text-base md:text-lg font-semibold text-orange-200 mb-4">Launches in 25 Days</div>
+                <p class="text-base md:text-lg text-gray-200 max-w-2xl mx-auto">Code Mentor Hub is getting ready to launch a premium mentorship experience. We are building an ecosystem for learners, mentors, and real projects. Stay ready, we are coming soon.</p>
+                <div class="mt-6 max-w-2xl mx-auto">
+                    <div class="countdown" id="launchCountdown">
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="launchDays">25</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="launchHours">00</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="launchMinutes">00</div>
+                            <div class="countdown-label">Minutes</div>
+                        </div>
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="launchSeconds">00</div>
+                            <div class="countdown-label">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+                    <a class="btn-custom" href="#features">Explore Highlights</a>
+                    <a class="btn-custom" href="#feedback">Leave Feedback</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="py-12">
+            <div class="section-bg">
+                <div class="flex justify-center">
+                    <h2 class="text-2xl md:text-3xl font-bold section-title mb-8">Premium Features</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80" alt="Mentorship sessions">
+                        <div class="p-5 space-y-2">
+                            <span class="feature-badge"><i class="fa-solid fa-user-group"></i> Mentorship</span>
+                            <h3 class="text-lg font-bold text-orange-400">AI Agents & Copilots</h3>
+                            <p class="text-sm text-slate-200">Smart assistants for code reviews, debugging hints, and guided learning prompts.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" alt="Project collaboration">
+                        <div class="p-5 space-y-2">
+                            <span class="feature-badge"><i class="fa-solid fa-code"></i> Languages</span>
+                            <h3 class="text-lg font-bold text-orange-400">Programming Languages Hub</h3>
+                            <p class="text-sm text-slate-200">Learn C#, Python, JavaScript, and more with curated learning paths.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=900&q=80" alt="Roadmap planning">
+                        <div class="p-5 space-y-2">
+                            <span class="feature-badge"><i class="fa-solid fa-graduation-cap"></i> Courses</span>
+                            <h3 class="text-lg font-bold text-orange-400">Courses & Tracks</h3>
+                            <p class="text-sm text-slate-200">Structured modules, checkpoints, and quizzes to build mastery.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Course library">
+                        <div class="p-5 space-y-2">
+                            <span class="feature-badge"><i class="fa-solid fa-clipboard-check"></i> Assignments</span>
+                            <h3 class="text-lg font-bold text-orange-400">Assignments & Labs</h3>
+                            <p class="text-sm text-slate-200">Practice tasks, quizzes, and auto-feedback to reinforce every lesson.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80" alt="Dashboard analytics">
+                        <div class="p-5 space-y-2">
+                            <span class="feature-badge"><i class="fa-solid fa-terminal"></i> Compilers</span>
+                            <h3 class="text-lg font-bold text-orange-400">Multi-Language Compilers</h3>
+                            <p class="text-sm text-slate-200">Run code in multiple languages with instant output and errors.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img class="card-img" src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80" alt="Community support">
+                        <div class="p-5 space-y-2">
+                            <span class="feature-badge"><i class="fa-solid fa-people-group"></i> Community</span>
+                            <h3 class="text-lg font-bold text-orange-400">Mentor & Peer Support</h3>
+                            <p class="text-sm text-slate-200">Discuss problems, share wins, and grow with the CMH community.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stack" class="py-12">
+            <div class="section-bg">
+                <div class="flex justify-center">
+                    <h2 class="text-2xl md:text-3xl font-bold section-title mb-8">Learning Stack</h2>
+                </div>
+                <p class="text-center text-gray-200 max-w-3xl mx-auto mb-8">Everything you need in one launchpad: front-end, back-end, databases, AI bots, quizzes, assignments, and compilers.</p>
+                <div class="stack-grid">
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-palette"></i>
+                            <div class="stack-title">Frontend Labs</div>
+                            <div class="stack-desc">HTML, CSS, JavaScript, React, and UI systems with live previews.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-server"></i>
+                            <div class="stack-title">Backend Tracks</div>
+                            <div class="stack-desc">Django, Node.js, Java, and API architecture with real projects.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-database"></i>
+                            <div class="stack-title">Database Studio</div>
+                            <div class="stack-desc">SQL, NoSQL, data modeling, and query challenges.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-robot"></i>
+                            <div class="stack-title">AI Bots</div>
+                            <div class="stack-desc">Mentor bots, code review agents, and smart debugging help.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-clipboard-check"></i>
+                            <div class="stack-title">Assignments</div>
+                            <div class="stack-desc">Guided tasks with rubrics and mentor feedback loops.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-list-check"></i>
+                            <div class="stack-title">Quizzes</div>
+                            <div class="stack-desc">Topic checkpoints, coding puzzles, and skill badges.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-terminal"></i>
+                            <div class="stack-title">Compilers</div>
+                            <div class="stack-desc">Run code for Python, Java, C++, and JavaScript instantly.</div>
+                        </div>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-media" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80');"></div>
+                        <div class="stack-content">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <div class="stack-title">Tracks</div>
+                            <div class="stack-desc">Full-stack, data, and AI pathways with milestones.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project" class="py-12">
+            <div class="section-bg">
+                <div class="flex justify-center">
+                    <h2 class="text-2xl md:text-3xl font-bold section-title mb-8">About The Project</h2>
+                </div>
+                <p class="text-base text-center text-gray-200 max-w-3xl mx-auto">Code Mentor Hub is a learning platform built to bridge the gap between theory and production readiness. We are designing a clean mentorship workflow, guided project delivery, and accountability with measurable progress. Expect personalized tracks, mentor feedback, and community collaboration.</p>
+            </div>
+        </section>
+
+        <section id="developer" class="py-12">
+            <div class="section-bg">
+                <div class="flex justify-center">
+                    <h2 class="text-2xl md:text-3xl font-bold section-title mb-8">Our Developers</h2>
+                </div>
+                <div class="max-w-3xl mx-auto">
+                    <div class="card lead-card p-6">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-orange-200/80 font-semibold mb-1">Lead Developer & Mentor</p>
+                                <h3 class="text-2xl font-extrabold text-white mb-1">Laiba Shakeel</h3>
+                                <p class="text-gray-200 text-sm leading-relaxed">Architecting premium learning experiences, Laiba blends full-stack engineering with thoughtful mentorship to ship resilient products and mentor developers from zero to production-ready.</p>
+                            </div>
+                            <span class="lead-badge">Premium Mentor</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="pill">Full-stack Delivery</span>
+                            <span class="pill">AI & Data Apps</span>
+                            <span class="pill">Cloud-native</span>
+                            <span class="pill">UI/UX Systems</span>
+                        </div>
+                        <div class="highlight-box mt-4">
+                            <p class="text-sm mb-1 font-semibold text-orange-200">Signature Wins</p>
+                            <p class="text-sm text-slate-100 leading-relaxed">Scaled mentorship programs to 500+ learners, shipped enterprise dashboards with zero-downtime releases, and champions clean architecture with humane onboarding for teams.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feedback" class="py-12">
+            <div class="section-bg">
+                <div class="flex justify-center">
+                    <h2 class="text-2xl md:text-3xl font-bold section-title mb-8">Feedback</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="card p-5">
+                        <h3 class="text-lg font-bold text-orange-400 mb-3">Share Your Thoughts</h3>
+                        {% if form.errors %}
+                        <div class="highlight-box mb-3 text-sm">
+                            Please complete all required fields and select a rating.
+                        </div>
+                        {% endif %}
+                        <form method="post" class="space-y-3">
+                            {% csrf_token %}
+                            <input type="text" name="name" class="form-control w-full" placeholder="Your Name" value="{{ form.name.value|default_if_none:'' }}" required>
+                            <input type="email" name="email" class="form-control w-full" placeholder="Your Email (optional)" value="{{ form.email.value|default_if_none:'' }}">
+                            <input type="text" name="subject" class="form-control w-full" placeholder="Subject" value="{{ form.subject.value|default_if_none:'' }}" required>
+                            <textarea name="message" class="form-control w-full" rows="4" placeholder="Your Feedback" required>{{ form.message.value|default_if_none:'' }}</textarea>
+                            <div>
+                                <p class="text-sm text-gray-200 mb-2">Rate your excitement</p>
+                                <div class="star-rating">
+                                    <input type="radio" id="star5" name="rating" value="5" required {% if form.rating.value|stringformat:"s" == "5" %}checked{% endif %}>
+                                    <label for="star5" title="5 stars"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" id="star4" name="rating" value="4" {% if form.rating.value|stringformat:"s" == "4" %}checked{% endif %}>
+                                    <label for="star4" title="4 stars"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" id="star3" name="rating" value="3" {% if form.rating.value|stringformat:"s" == "3" %}checked{% endif %}>
+                                    <label for="star3" title="3 stars"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" id="star2" name="rating" value="2" {% if form.rating.value|stringformat:"s" == "2" %}checked{% endif %}>
+                                    <label for="star2" title="2 stars"><i class="fa-solid fa-star"></i></label>
+                                    <input type="radio" id="star1" name="rating" value="1" {% if form.rating.value|stringformat:"s" == "1" %}checked{% endif %}>
+                                    <label for="star1" title="1 star"><i class="fa-solid fa-star"></i></label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-custom w-full">Send Feedback</button>
+                        </form>
+                    </div>
+                    <div class="feedback-list space-y-4">
+                        {% for feedback in feedback_list %}
+                        <div class="feedback-item">
+                            <div class="feedback-avatar">{{ feedback.name|slice:":1"|upper }}</div>
+                            <div class="flex-1">
+                                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                    <div>
+                                        <h4 class="font-semibold text-white">{{ feedback.name }}</h4>
+                                        <p class="text-xs text-orange-200/80">{{ feedback.subject }}</p>
+                                    </div>
+                                    <div class="rating-stars">
+                                        {% for i in "12345" %}
+                                            {% if forloop.counter <= feedback.rating %}
+                                            <i class="fa-solid fa-star"></i>
+                                            {% else %}
+                                            <i class="fa-regular fa-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-200 mt-2">{{ feedback.message }}</p>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="feedback-card text-center">
+                            <p class="text-sm text-gray-200">Be the first to leave feedback. Your thoughts will appear here.</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="newyear" class="py-12">
+            <div class="section-bg">
+                <div class="flex justify-center">
+                    <h2 class="text-2xl md:text-3xl font-bold section-title mb-8">Happy New Year</h2>
+                </div>
+                <div class="card newyear-card p-6 text-center">
+                    <div class="hanging-stars">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Countdown to the New Year</h3>
+                    <p class="text-gray-200 mb-4">Celebrate fresh goals, new learning paths, and powerful growth together.</p>
+                    <div class="golden-year mb-2">2026</div>
+                    <div class="countdown max-w-2xl mx-auto" id="newYearCountdown">
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="nyDays">00</div>
+                            <div class="countdown-label">Days</div>
+                        </div>
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="nyHours">00</div>
+                            <div class="countdown-label">Hours</div>
+                        </div>
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="nyMinutes">00</div>
+                            <div class="countdown-label">Minutes</div>
+                        </div>
+                        <div class="countdown-card">
+                            <div class="countdown-number" id="nySeconds">00</div>
+                            <div class="countdown-label">Seconds</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-100 mt-5 font-semibold">Happy New Year from Laiba Shakeel <span class="text-orange-400">&hearts;</span></p>
+                    <div id="newYearCelebrate" class="newyear-celebrate">
+                        <div class="text-lg font-bold text-white">Happy New Year! Cheers to new wins and bold launches <span class="newyear-heart">&hearts;</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white py-8 text-center mt-8">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="#" class="text-white text-sm hover:text-orange-500">Twitter</a>
+                <a href="#" class="text-white text-sm hover:text-orange-500">LinkedIn</a>
+                <a href="#" class="text-white text-sm hover:text-orange-500">GitHub</a>
+                <a href="#" class="text-white text-sm hover:text-orange-500">Privacy Policy</a>
+                <a href="#" class="text-white text-sm hover:text-orange-500">Terms of Service</a>
+            </div>
+            <p class="text-sm mb-2">Code Mentor Hub: Empowering the next generation of developers through expert guidance and innovative learning.</p>
+            <p class="text-sm">Developed by Laiba Shakeel &copy; 2025 Code Mentor Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div class="ribbon">Coming Soon</div>
+
+    {% if messages %}
+    <div id="thankYouModal" class="modal-overlay show">
+        <div class="modal-card">
+            <span class="confetti"></span>
+            <span class="confetti"></span>
+            <span class="confetti"></span>
+            <span class="confetti"></span>
+            <span class="confetti"></span>
+            <span class="confetti"></span>
+            <div class="modal-heart"><i class="fa-solid fa-heart"></i></div>
+            <h4>Thanks for your feedback!</h4>
+            <p class="text-sm text-gray-200 mb-4">Happy New Year from Laiba Shakeel</p>
+            <button type="button" class="btn-custom" id="closeModal">Close</button>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+        const launchTarget = new Date();
+        launchTarget.setDate(launchTarget.getDate() + 25);
+
+        function updateCountdown(target, ids) {
+            const now = new Date();
+            const diff = Math.max(target - now, 0);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById(ids.days).textContent = String(days).padStart(2, '0');
+            document.getElementById(ids.hours).textContent = String(hours).padStart(2, '0');
+            document.getElementById(ids.minutes).textContent = String(minutes).padStart(2, '0');
+            document.getElementById(ids.seconds).textContent = String(seconds).padStart(2, '0');
+            return diff;
+        }
+
+        const nyTarget = new Date(new Date().getFullYear() + 1, 0, 1);
+
+        setInterval(() => {
+            updateCountdown(launchTarget, {
+                days: 'launchDays',
+                hours: 'launchHours',
+                minutes: 'launchMinutes',
+                seconds: 'launchSeconds'
+            });
+            const nyDiff = updateCountdown(nyTarget, {
+                days: 'nyDays',
+                hours: 'nyHours',
+                minutes: 'nyMinutes',
+                seconds: 'nySeconds'
+            });
+            const celebrate = document.getElementById('newYearCelebrate');
+            if (celebrate) {
+                celebrate.classList.toggle('show', nyDiff === 0);
+            }
+        }, 1000);
+
+        updateCountdown(launchTarget, {
+            days: 'launchDays',
+            hours: 'launchHours',
+            minutes: 'launchMinutes',
+            seconds: 'launchSeconds'
+        });
+        updateCountdown(nyTarget, {
+            days: 'nyDays',
+            hours: 'nyHours',
+            minutes: 'nyMinutes',
+            seconds: 'nySeconds'
+        });
+
+        const thankYouModal = document.getElementById('thankYouModal');
+        const closeModal = document.getElementById('closeModal');
+        if (thankYouModal && closeModal) {
+            const hideModal = () => {
+                thankYouModal.classList.remove('show');
+            };
+            closeModal.addEventListener('click', hideModal);
+            thankYouModal.addEventListener('click', (event) => {
+                if (event.target === thankYouModal) {
+                    hideModal();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
