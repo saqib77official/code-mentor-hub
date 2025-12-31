@@ -70,6 +70,29 @@
             right: 0;
             z-index: 60;
         }
+        .nav-toggle {
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #f8fafc;
+            background: rgba(255,255,255,0.04);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .nav-toggle:hover { color: var(--secondary); transform: translateY(-2px); }
+        .mobile-menu {
+            display: none;
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(15,23,42,0.92);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+        }
+        .mobile-menu.show { display: grid; gap: 0.4rem; }
         .logo-svg { width: 52px; height: 52px; }
         .nav-link {
             position: relative;
@@ -589,11 +612,26 @@
             </a>
             <div class="hidden md:flex items-center space-x-4">
                 <a class="nav-link" href="#features">Features</a>
+                <a class="nav-link" href="#stack">Stack</a>
                 <a class="nav-link" href="#project">Project</a>
                 <a class="nav-link" href="#developer">Developer</a>
                 <a class="nav-link" href="#feedback">Feedback</a>
                 <a class="nav-link" href="#newyear">New Year</a>
                 <a class="btn-custom" href="#feedback">Notify Me</a>
+            </div>
+            <button class="md:hidden nav-toggle" type="button" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="container mx-auto px-4 md:hidden">
+            <div class="mobile-menu" id="mobileMenu">
+                <a class="nav-link" href="#features">Features</a>
+                <a class="nav-link" href="#stack">Stack</a>
+                <a class="nav-link" href="#project">Project</a>
+                <a class="nav-link" href="#developer">Developer</a>
+                <a class="nav-link" href="#feedback">Feedback</a>
+                <a class="nav-link" href="#newyear">New Year</a>
+                <a class="btn-custom w-full text-center" href="#feedback">Notify Me</a>
             </div>
         </div>
     </nav>
@@ -1024,6 +1062,21 @@
                 if (event.target === thankYouModal) {
                     hideModal();
                 }
+            });
+        }
+
+        const mobileToggle = document.getElementById('mobileNavToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                const isOpen = mobileMenu.classList.toggle('show');
+                mobileToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+            mobileMenu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('show');
+                    mobileToggle.setAttribute('aria-expanded', 'false');
+                });
             });
         }
     </script>
