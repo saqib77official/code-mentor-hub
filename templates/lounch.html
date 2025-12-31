@@ -411,7 +411,7 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(7,12,26,0.6);
+            background: rgba(7,12,26,0.82);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1057,6 +1057,10 @@
             const hideModal = () => {
                 thankYouModal.classList.remove('show');
             };
+            const feedbackSection = document.getElementById('feedback');
+            if (feedbackSection) {
+                feedbackSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
             closeModal.addEventListener('click', hideModal);
             thankYouModal.addEventListener('click', (event) => {
                 if (event.target === thankYouModal) {
